@@ -1,0 +1,95 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    /* font-family: 'Montserrat', sans-serif; */
+    font-family: sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #383636;
+}
+
+.calculator{
+    background-color: grey;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 50%;
+    max-width: 400px;
+    height: 80%;
+    min-height: 350px;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.calculator .screen{
+    background-color: pink;
+    height: 20%;
+    padding: 10px 15px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap:5px;
+    border: 3px solid black;
+    overflow-y: hidden;
+
+    .top{
+        font-size: 1.2rem;
+        flex:1;
+    }
+
+    .bottom{
+        font-size: 2rem;
+        font-weight: 500;
+        flex:1;
+    }
+}
+
+.calculator .buttons{
+    flex:1;
+    display: flex;
+    flex-wrap: wrap;
+    cursor: pointer;
+    gap:3%;
+}
+
+
+.button{
+    background-color: rgb(188, 188, 228);
+    width: calc(25% - 2.25%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    transition: all .1s ease-in;
+    border: 3px solid black;
+    font-weight: 600;
+    font-size: 2rem;
+}
+
+.button#equal{
+    background-color: rgb(235, 113, 0);;
+    flex-grow:2;
+}
+
+.op{
+    background-color: rgb(248, 185, 126);
+}
+
+
+.button:hover{
+    transform: scale(90%);
+}
+
+@media (max-width:600px){
+    .calculator{
+        min-width: 90%;
+    }
+}
