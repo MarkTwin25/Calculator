@@ -13,6 +13,13 @@ function showInScreen(button){
         checkDot();
     }
 
+    if(button === "%"){
+        if(screenBottom.textContent.length >= 1 && screenBottom.textContent !== "0"){
+            let text = parseFloat(quitCommas(screenBottom.textContent));
+            screenBottom.textContent = putCommas(new String(text /100))
+        }
+    }
+
     if("0123456789".includes(button)){
         if( screenBottom.textContent.length == 1 && screenBottom.textContent[0] === "0"){
             screenBottom.textContent = "";
@@ -75,6 +82,7 @@ function quitCommas(num){
     return newNum;
 }
 
+// Logic of dot
 function checkDot(){
 
     let isThereDot = false;
@@ -97,6 +105,7 @@ function checkScreen(){
     }
 }
 
+// Make operation 
 function operation(equation){
     let op;
     let nums= [];
@@ -117,7 +126,7 @@ function operation(equation){
         nums[1] = nums[2];
     }else{
         nums = equation.split(op);
-        // Intentar arreglar el cero en el boton delete
+
         if(nums[0] === " "){
             nums[0] = 0;
         }
@@ -143,30 +152,50 @@ function operation(equation){
     return (new String(res)).includes(".") ? res.toFixed(2) : res;
 }
 
+function deleteCharacter(){
+    let textoSinComas = quitCommas(screenBottom.textContent);
+    textoSinComas = textoSinComas.slice(0, -1);
+    screenBottom.textContent = putCommas(textoSinComas);
+    
+    checkScreen();
+}
+
+function getResult(){
+    if("+-x/".includes(screenTop.textContent.at(-1)) && "0123456789.".includes(screenBottom.textContent.at(-1))){
+            const result = operation(screenTop.textContent + screenBottom.textContent);
+            screenTop.textContent = "";
+            screenBottom.textContent = putCommas(new String(result));
+        }
+}
+
+// Listeners
+
 buttons.addEventListener("click", (e) => {
     if(e.target.classList.contains("button")){
         showInScreen(e.target.text);
     }
 });
 
-buttonResult.addEventListener("click", () => {
-    if("+-x/".includes(screenTop.textContent.at(-1)) && "0123456789.".includes(screenBottom.textContent.at(-1))){
-            const result = operation(screenTop.textContent + screenBottom.textContent);
-            screenTop.textContent = "";
-            screenBottom.textContent = putCommas(new String(result));
-        }
-});
+buttonResult.addEventListener("click", () => getResult());
 
 acButtom.addEventListener("click", () => {
     screenTop.textContent = "";
     screenBottom.textContent = "0";
 });
 
-deleteButtom.addEventListener("click", ()=> {
+deleteButtom.addEventListener("click", ()=> deleteCharacter())
 
-    if(screenBottom.textContent.length>=1){
-        screenBottom.textContent = screenBottom.textContent.slice(0,-1);
+// Keys event
+
+document.addEventListener("keydown", (e) => {
+    console.log(e.key);
+    if("0123456789.+-x/".includes(e.key)){
+        showInScreen(e.key);
+    }else if(e.key === "Backspace"){
+        deleteCharacter();
+    }else if(e.key === "Enter"){
+        getResult();
+    }else if(e.key == "*"){
+        showInScreen("x");
     }
-
-    checkScreen();
 })
